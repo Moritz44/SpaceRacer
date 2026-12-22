@@ -87,6 +87,12 @@ BP_SideRing, BP_BankedRing und BP_ZigzagRings verwenden BP_PrecisionRing. Die li
 
 DA_Racer_Default enthält RingOpeningWidth, RingHalfHeight, RingClearance, PadSpeedImpulse und PadBoostDuration. AC_Boost.TestRingPass prüft den zurückgelegten Weg über den Kanal PrecisionBoost und wertet in lokalen Ringkoordinaten Durchflüge in beiden Richtungen aus. Ein seitliches Streifen genügt nicht. Der Boost läuft über BPI_Racer.PadBoost und AC_Boost.StartPadBoost, getrennt vom manuellen Schub und dessen Hitze. BP_BoostPad kann unabhängig davon im Editor gesetzt werden.
 
+## Anti-Boost-Felder auf allen Karten
+
+`/Game/SpaceRacer/Blueprints/Track/BP_AntiBoostField` aus dem Content Browser auf die Strecke ziehen. Bei Skalierung 1 liegt der Ursprung 193 cm über der Fahrbahnmitte des Feldes. Lokales +X entlang der Strecke und +Z senkrecht zur Fahrbahn ausrichten. Für weitere Felder den Actor duplizieren.
+
+`SpeedLoss` (Float) bestimmt pro Instanz den Anteil der verlorenen Geschwindigkeit. Der Standardwert 0,5 halbiert das Tempo. `BP_HoverRacerPawn → CheckAntiBoost` erkennt Spieler und NPCs in beiden Fahrtrichtungen über den Kanal `AntiBoost`. Zum Test einmal durch die Mitte und einmal außen vorbeifahren. Nur die Durchfahrt soll das Tempo einmalig reduzieren.
+
 ## Fahrtrichtung und Runden
 
 AC_FreeSteering.AdvanceSteering erlaubt ganze Drehungen. W beschleunigt in Blickrichtung. Das Vorzeichen von ForwardFactor bestimmt den Fortschritt entlang der Spline. Kontrollpunkte ab 1 nummerieren und die lokale X-Achse nach vorn ausrichten. Die Ziellinie hat Index 0. BP_RaceGameMode.DirectionalGate zählt die Reihe 1 bis N oder N bis 1. Der erste gültige Kontrollpunkt legt die Richtung für diese Runde fest. Die Ziellinie muss in derselben Richtung überquert werden. Itemreihen und Boost-Ringe benötigen keine Kopien für die Gegenrichtung.
