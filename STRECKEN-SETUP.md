@@ -96,3 +96,15 @@ DA_Racer_Default enthält RingOpeningWidth, RingHalfHeight, RingClearance, PadSp
 ## Fahrtrichtung und Runden
 
 AC_FreeSteering.AdvanceSteering erlaubt ganze Drehungen. W beschleunigt in Blickrichtung. Das Vorzeichen von ForwardFactor bestimmt den Fortschritt entlang der Spline. Kontrollpunkte ab 1 nummerieren und die lokale X-Achse nach vorn ausrichten. Die Ziellinie hat Index 0. BP_RaceGameMode.DirectionalGate zählt die Reihe 1 bis N oder N bis 1. Der erste gültige Kontrollpunkt legt die Richtung für diese Runde fest. Die Ziellinie muss in derselben Richtung überquert werden. Itemreihen und Boost-Ringe benötigen keine Kopien für die Gegenrichtung.
+
+## KI und Barrikaden
+
+Bei neuen Barrikaden die Kollisionsform am Hindernis unter Collision Presets auf Custom stellen. Für Collision Enabled mindestens Query Only aktivieren und unter Trace Responses für AIBarrier die Option Block wählen. Bewegliche Teile brauchen eine mitbewegte Kollisionsform. Die Fahrzeugkollision bleibt separat konfiguriert.
+
+BP_RacerAIController → ConsiderDodge prüft Fahrweg, freie Seiten und Streckenrand. Reaction bestimmt den Vorlauf, Precision beeinflusst die Wahrscheinlichkeit. BPI_Racer → RequestFlip erhält für links −1 und für rechts +1. Zum Test eine schmale Barrikade auf einer Geraden platzieren und seitlich eine Spur freilassen.
+
+## Ausfahrbare Hindernisse und Laser
+
+Die Actors aus Blueprints/Track mit lokalem X in Fahrtrichtung und dem Ursprung auf der Fahrbahn platzieren. Die Laser sind für 60 m breite Geraden ausgelegt. BP_RisePillar und BP_RiseBarrier nutzen CycleSeconds für eine volle Bewegung und StartPhase für den Versatz in Teilen eines Zyklus. Bei mehreren Hindernissen immer eine Fahrspur frei lassen.
+
+BP_TwinLaser und BP_LaserCrossing haben tiefe Strahlen zum Überspringen. BP_LaserHigh lässt rechts Platz. BP_WallLeft, BP_WallCenter und BP_WallRight haben feste Öffnungen von links nach rechts in Fahrtrichtung. Unterschiedliche Varianten hintereinander platzieren. Die Boxen reagieren auf TrackMechanic und AIBarrier. Das Actor-Tag StopBeam löst den einmaligen Stopp aus, RoadBlock hält das Fahrzeug vor einer aktiven Säule an.

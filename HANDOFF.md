@@ -24,7 +24,7 @@ Stand 21.12.2026, nach **Röhrenoverhaul V1**. Die letzte Spieländerung ist abg
 
 ## Steuerung und Mechaniken
 
-W beschleunigt, A/D lenken, Z/X Luftbremsen, V Drift mit 1,5 s Bonusboost bei Erfolg, Shift manueller Boost mit Hitze, Q/E seitliche Rollen, Leertaste Sprung und Doppelsprung, C Kamera, R manueller Respawn. Boost und Rollen auch in der Luft. Linksklick blauer Laser, Rechtsklick orange Laserrakete. Taste 1 aktiviert einmalig das gehaltene Item über `IA_UseItem`. Mine, Rocket A und Torpedo B sind Test-Items. Streckenboost ist hitzeunabhängig. Keine langen permanenten Düsenstrahlen. DualSense-Funktion wurde zuletzt nicht verifiziert.
+W beschleunigt, A/D lenken, Z/X Luftbremsen, V Drift mit 1,5 s Bonusboost bei Erfolg, Shift manueller Boost mit Hitze, Q/E seitliche Rollen, Leertaste Sprung und Doppelsprung, C Kamera, R manueller Respawn. Boost und Rollen auch in der Luft. Linksklick blauer Laser, Rechtsklick orange Laserrakete. Taste 1 aktiviert einmalig das gehaltene Item über `IA_UseItem`. Mine, Rocket A, Torpedo B, Gravity Well und Phase Shift sind fertige Items. Gravity Well und Phase Shift wurden vom Nutzer im Spiel geprüft und funktionieren. Streckenboost ist hitzeunabhängig. Keine langen permanenten Düsenstrahlen. DualSense-Funktion wurde zuletzt nicht verifiziert.
 
 ## Karten und aktueller Schwerpunkt
 
